@@ -1,0 +1,35 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /routine/{itemId} {
+      allow read: if true;
+
+      allow create: if
+        request.resource.data.keys().hasAll([
+          "exerciseId",
+          "name",
+          "category",
+          "addedAt"
+        ]) &&
+        request.resource.data.keys().hasOnly([
+          "exerciseId",
+          "name",
+          "category",
+          "imageURL",
+          "addedAt"
+        ]) &&
+        request.resource.data.exerciseId is int &&
+        request.resource.data.name is string &&
+        request.resource.data.category is string &&
+        (
+          !request.resource.data.keys().hasAny(["imageURL"]) ||
+          request.resource.data.imageURL == null ||
+          request.resource.data.imageURL is string
+        ) &&
+        request.resource.data.addedAt is timestamp;
+
+      allow update, delete: if false;
+    }
+  }
+}

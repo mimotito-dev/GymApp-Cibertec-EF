@@ -1,0 +1,24 @@
+xcuserdata/
+*.xcuserstate
+.DS_Store
+build/
+DerivedData/
+
+# Xcode
+*.xcworkspace/
+*.xcscmblueprint
+*.xccheckout
+xcuserdata/
+*.xcuserstate
+
+# Swift
+.swiftpm/
+.build/
+
+# Firebase configuration
+GoogleService-Info.plist
+
+# macOS and build files
+.DS_Store
+build/
+DerivedData/
